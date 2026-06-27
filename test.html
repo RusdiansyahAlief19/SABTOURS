@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAB Tour & Travel — Perjalanan Nyaman, Kenangan Tak Terlupakan</title>
+<meta name="description" content="SAB Tour & Travel Malang — sewa armada wisata premium, paket Bromo, Bali, Batu & Surabaya. Crew berpengalaman, armada terawat, dipercaya korporat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --magenta:#B5006E;
+  --magenta-dark:#8a0054;
+  --emas:#D4A017;
+  --navy:#003049;
+  --krem:#FDF0D5;
+  --biru:#669BBC;
+  --white:#FFFFFF;
+  --ink:#1c2024;
+  --shadow:0 12px 30px rgba(0,48,73,.12);
+  --shadow-lg:0 24px 60px rgba(0,48,73,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--magenta);margin-bottom:14px}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 56px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.9rem)}
+.sec-head p{margin-top:14px;color:#5a6470;font-size:1.05rem}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:1rem;padding:15px 28px;border-radius:50px;border:2px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;font-family:inherit}
+.btn:hover{transform:translateY(-3px)}
+.btn-magenta{background:var(--magenta);color:#fff;box-shadow:0 10px 24px rgba(181,0,110,.35)}
+.btn-magenta:hover{background:var(--magenta-dark)}
+.btn-emas{background:var(--emas);color:var(--navy);box-shadow:0 10px 24px rgba(212,160,23,.4)}
+.btn-emas:hover{background:#c0900f}
+.btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn-outline:hover{background:#fff;color:var(--navy)}
+
+/* logo */
+.logo{display:flex;align-items:center;gap:7px;font-weight:800;font-size:1.5rem;letter-spacing:-.03em}
+.logo .sab{color:var(--magenta);text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.logo .star{color:var(--emas);font-size:1.25rem;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.logo.on-dark .sab{color:#ff3ba5}
+
+/* navbar */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--navy);transition:box-shadow .3s,padding .3s,background .3s}
+header.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.25);background:rgba(0,48,73,.96);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav .logo{color:#fff}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none}
+.nav-links a{color:#dfe8ee;font-weight:600;font-size:.97rem;position:relative;padding:4px 0;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--emas);transition:width .3s}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+.burger span{width:26px;height:3px;background:#fff;border-radius:3px;transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;padding:120px 0 70px;background:url('https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?w=1600') center/cover fixed}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(0,48,73,.86) 0%,rgba(0,48,73,.55) 55%,rgba(181,0,110,.45) 100%)}
+.hero .wrap{position:relative;z-index:2;max-width:880px}
+.hero h1{font-size:clamp(2.3rem,6vw,4.2rem);text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.hero p.sub{font-size:clamp(1.05rem,2.4vw,1.4rem);margin:22px 0 34px;max-width:620px;color:#eef3f6;font-weight:500}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px}
+.social-proof{margin-top:40px;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);padding:13px 22px;border-radius:50px;font-weight:600;font-size:.95rem}
+.social-proof .star{color:var(--emas)}
+
+/* fade animation */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+.hero .reveal{transition-delay:.1s}
+.hero h1.reveal{transition-delay:.15s}
+.hero p.sub.reveal{transition-delay:.3s}
+.hero .hero-cta.reveal{transition-delay:.45s}
+.hero .social-proof.reveal{transition-delay:.6s}
+
+/* stats */
+.stats{background:var(--krem)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;text-align:center}
+.stat .num{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;color:var(--magenta);line-height:1}
+.stat .lbl{margin-top:10px;font-weight:600;color:var(--navy);font-size:1rem}
+
+/* package cards */
+.cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.pkg{background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.pkg:hover{transform:translateY(-10px);box-shadow:var(--shadow-lg)}
+.pkg .ph{height:180px;overflow:hidden}
+.pkg .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pkg:hover .ph img{transform:scale(1.08)}
+.pkg .body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pkg h3{font-size:1.18rem}
+.pkg .meta{color:var(--biru);font-weight:600;font-size:.9rem}
+.pkg .price{color:var(--navy);font-weight:700;font-size:1.05rem;margin-top:2px}
+.pkg .price span{display:block;font-size:.78rem;color:#8a929c;font-weight:500}
+.pkg .btn{margin-top:auto;justify-content:center;padding:12px;font-size:.95rem}
+
+/* armada */
+.armada{background:var(--navy);color:#fff}
+.armada .sec-head h2{color:#fff}
+.armada .sec-head p,.armada .eyebrow{color:var(--biru)}
+.fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.fleet{background:#013a57;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .3s;display:flex;flex-direction:column;position:relative}
+.fleet:hover{transform:translateY(-10px)}
+.fleet .ph{height:200px;overflow:hidden}
+.fleet .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.fleet:hover .ph img{transform:scale(1.08)}
+.fleet .body{padding:22px;display:flex;flex-direction:column;gap:7px;flex:1}
+.fleet h3{font-size:1.2rem;color:#fff}
+.fleet .cap{color:var(--emas);font-weight:700;font-size:.95rem}
+.fleet .desc{color:#bcd2df;font-size:.95rem}
+.badge-vip{position:absolute;top:14px;right:14px;background:var(--emas);color:var(--navy);font-weight:700;font-size:.78rem;padding:6px 13px;border-radius:50px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.fleet .btn{margin-top:auto;justify-content:center;padding:12px;font-size:.93rem}
+
+/* corporate clients */
+.clients{background:#fff;text-align:center}
+.corp-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;text-align:left}
+.cfeat{display:flex;gap:16px;align-items:flex-start;background:var(--krem);border:1px solid #f0e3c6;border-radius:18px;padding:24px;transition:transform .3s,box-shadow .3s}
+.cfeat:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.cfeat .cic{width:50px;height:50px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;box-shadow:0 4px 12px rgba(0,48,73,.08)}
+.cfeat .ct{font-weight:700;color:var(--navy);font-size:1.05rem}
+.cfeat .cd{color:#5a6470;font-size:.93rem;margin-top:3px}
+
+/* corporate form */
+.corp{background:linear-gradient(135deg,var(--magenta) 0%,var(--magenta-dark) 100%);color:#fff}
+.corp .sec-head h2{color:#fff}
+.corp .sec-head p{color:#ffd9ef}
+.corp-form{max-width:760px;margin:0 auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:34px;border-radius:22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:600;font-size:.92rem;color:#ffe7f4}
+.field input,.field textarea{font-family:inherit;font-size:1rem;padding:13px 16px;border-radius:12px;border:0;background:#fff;color:var(--ink);outline:none;transition:box-shadow .2s}
+.field input:focus,.field textarea:focus{box-shadow:0 0 0 3px var(--emas)}
+.field textarea{resize:vertical;min-height:92px}
+.corp-form .btn{width:100%;justify-content:center;margin-top:24px;font-size:1.05rem;padding:16px}
+
+/* testimonials */
+.testi{background:var(--krem)}
+.testi-track{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tcard{background:#fff;border-radius:18px;padding:30px;box-shadow:var(--shadow);border-top:4px solid var(--emas);transition:transform .3s}
+.tcard:hover{transform:translateY(-8px)}
+.tcard .stars{color:var(--emas);font-size:1.05rem;letter-spacing:2px;margin-bottom:14px}
+.tcard .quote{font-size:1.02rem;color:#3b434d;font-style:italic;margin-bottom:18px}
+.tcard .who{font-weight:700;color:var(--navy)}
+.tcard .where{font-size:.88rem;color:var(--biru);font-weight:600}
+.testi-dots{display:none;justify-content:center;gap:9px;margin-top:24px}
+.testi-dots button{width:10px;height:10px;border-radius:50%;border:0;background:var(--biru);opacity:.4;cursor:pointer;transition:.3s}
+.testi-dots button.active{opacity:1;background:var(--magenta);width:26px;border-radius:5px}
+
+/* crew */
+.crew{background:#fff}
+.crew-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;max-width:840px;margin:0 auto}
+.ccard{display:flex;gap:22px;align-items:center;background:var(--krem);border-radius:20px;padding:24px;box-shadow:var(--shadow);transition:transform .3s}
+.ccard:hover{transform:translateY(-6px)}
+.ccard img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid var(--emas);flex-shrink:0}
+.ccard h3{font-size:1.15rem;color:var(--navy)}
+.ccard .role{color:var(--magenta);font-weight:600;font-size:.88rem;margin:3px 0 7px}
+.ccard p{font-size:.95rem;color:#5a6470}
+
+/* gallery */
+.gallery{background:var(--krem)}
+.masonry{columns:3;column-gap:18px}
+.masonry a{display:block;margin-bottom:18px;border-radius:16px;overflow:hidden;position:relative;break-inside:avoid}
+.masonry img{width:100%;transition:transform .5s}
+.masonry a::after{content:"⛶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;background:rgba(181,0,110,.0);opacity:0;transition:.35s}
+.masonry a:hover::after{background:rgba(181,0,110,.55);opacity:1}
+.masonry a:hover img{transform:scale(1.08)}
+
+/* about */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.about-grid img{border-radius:22px;box-shadow:var(--shadow-lg);width:100%;height:420px;object-fit:cover}
+.about h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:18px}
+.about p.lead{color:#5a6470;font-size:1.05rem;margin-bottom:26px}
+.values{display:flex;flex-direction:column;gap:14px}
+.value{display:flex;gap:14px;align-items:center;font-weight:600;color:var(--navy)}
+.value .ic{width:48px;height:48px;border-radius:12px;background:var(--krem);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+
+/* contact */
+.contact{background:var(--navy);color:#fff}
+.contact .sec-head h2{color:#fff}
+.contact .eyebrow{color:var(--biru)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
+.contact-info{display:flex;flex-direction:column;gap:20px}
+.cinfo{display:flex;gap:16px;align-items:flex-start}
+.cinfo .ic{width:48px;height:48px;border-radius:12px;background:rgba(102,155,188,.2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.cinfo .t{font-weight:700;color:#fff}
+.cinfo .d{color:#bcd2df;font-size:.96rem}
+.contact .btn{margin-top:10px;align-self:flex-start}
+.map-box{border-radius:18px;overflow:hidden;min-height:340px;box-shadow:var(--shadow-lg)}
+.map-box iframe{width:100%;height:100%;min-height:340px;border:0}
+
+/* footer */
+footer{background:#111111;color:#cfd5da;padding:54px 0 28px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:34px}
+.foot-grid .logo{color:#fff;margin-bottom:14px}
+.foot-about p{color:#9aa3ad;font-size:.95rem;max-width:320px}
+.foot-col h4{color:#fff;font-size:1rem;margin-bottom:16px;font-weight:700}
+.foot-col a{display:block;color:#9aa3ad;margin-bottom:10px;font-size:.94rem;transition:color .2s}
+.foot-col a:hover{color:var(--emas)}
+.foot-bottom{border-top:1px solid #262626;padding-top:22px;text-align:center;color:#777;font-size:.88rem}
+
+/* floating wa */
+.float-wa{position:fixed;right:22px;bottom:22px;z-index:1500;display:flex;align-items:center}
+.float-wa a{width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,.5);animation:pulse 2s infinite;position:relative}
+.float-wa svg{width:32px;height:32px;fill:#fff}
+.float-wa .tip{position:absolute;right:72px;background:#fff;color:var(--navy);font-weight:700;font-size:.88rem;padding:9px 15px;border-radius:10px;white-space:nowrap;box-shadow:var(--shadow);opacity:0;transform:translateX(10px);transition:.3s;pointer-events:none}
+.float-wa:hover .tip{opacity:1;transform:none}
+@keyframes pulse{0%{box-shadow:0 8px 24px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 8px 24px rgba(37,211,102,.5),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 8px 24px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,0)}}
+
+/* responsive */
+@media(max-width:980px){
+  .cards-grid{grid-template-columns:repeat(2,1fr)}
+  .fleet-grid{grid-template-columns:1fr}
+  .corp-feats{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .about-grid img{height:300px;order:-1}
+  .masonry{columns:2}
+}
+@media(max-width:720px){
+  section{padding:64px 0}
+  .nav-links{position:fixed;top:72px;right:0;width:74%;max-width:320px;height:calc(100vh - 72px);background:var(--navy);flex-direction:column;align-items:flex-start;gap:0;padding:22px;transform:translateX(110%);transition:transform .35s;box-shadow:-10px 0 30px rgba(0,0,0,.3)}
+  .nav-links.open{transform:none}
+  .nav-links a{width:100%;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:1.05rem}
+  .burger{display:flex}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:34px 20px}
+  .form-grid{grid-template-columns:1fr}
+  .crew-grid{grid-template-columns:1fr}
+  .testi-track{grid-template-columns:1fr;overflow:hidden}
+  .testi-track.slider{display:flex;gap:0;scroll-snap-type:x mandatory;overflow-x:auto;scroll-behavior:smooth;-ms-overflow-style:none;scrollbar-width:none}
+  .testi-track.slider::-webkit-scrollbar{display:none}
+  .testi-track.slider .tcard{flex:0 0 100%;scroll-snap-align:center}
+  .testi-dots{display:flex}
+  .hero{background-attachment:scroll}
+  .ccard{flex-direction:column;text-align:center}
+}
+@media(max-width:460px){
+  .cards-grid{grid-template-columns:1fr}
+  .masonry{columns:1}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+:focus-visible{outline:3px solid var(--emas);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#hero" class="logo" aria-label="SAB Tour & Travel">
+      <span class="sab">sab</span><span class="star">★</span>
+    </a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#armada">Armada</a></li>
+        <li><a href="#paket">Paket Wisata</a></li>
+        <li><a href="#klien">Klien Kami</a></li>
+        <li><a href="#tentang">Tentang Kami</a></li>
+        <li><a href="#kontak">Hubungi Kami</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <h1 class="reveal">Jelajahi Keindahan Indonesia Bersama SAB Tour &amp; Travel</h1>
+    <p class="sub reveal">Armada nyaman, crew berpengalaman, kenangan tak terlupakan — dari Malang ke mana saja.</p>
+    <div class="hero-cta reveal">
+      <a href="https://wa.me/6282233454580?text=Halo%20SAB%20Tour%20%26%20Travel%2C%20saya%20ingin%20bertanya%20soal%20layanan." target="_blank" rel="noopener" class="btn btn-magenta">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.3.3c-.2.2-.4.4-.2.7.2.4.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4.1.3.1.7-.1 1.2z"/></svg>
+        Pesan via WhatsApp
+      </a>
+      <a href="#paket" class="btn btn-outline">Lihat Paket Wisata</a>
+    </div>
+    <div class="social-proof reveal"><span class="star">✦</span> 8+ Tahun Pengalaman • 500+ Perjalanan • Dipercaya Keluarga &amp; Korporat</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="num" data-target="8" data-suffix="+">0</div><div class="lbl">Tahun Pengalaman</div></div>
+      <div class="stat reveal"><div class="num" data-target="500" data-suffix="+">0</div><div class="lbl">Perjalanan</div></div>
+      <div class="stat reveal"><div class="num" data-target="50" data-suffix="+">0</div><div class="lbl">Klien Korporat</div></div>
+      <div class="stat reveal"><div class="num" data-target="100" data-suffix="%">0</div><div class="lbl">Armada Terawat</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAKET WISATA -->
+<section class="paket" id="paket">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Paket Pilihan</div>
+      <h2>Paket Wisata Populer</h2>
+      <p>Destinasi favorit pelanggan kami, siap berangkat dengan armada terbaik.</p>
+    </div>
+    <div class="cards-grid">
+      <article class="pkg reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1601892593032-5f2e7a2d8b17?w=600" alt="Bromo Sunrise Tour" loading="lazy"></div>
+        <div class="body">
+          <h3>🌋 Bromo Sunrise Tour</h3>
+          <div class="meta">Durasi: 1 Hari</div>
+          <div class="price">Mulai dari Rp 850.000 <span>per perjalanan</span></div>
+          <a href="https://wa.me/6282233454580?text=Halo%20SAB%2C%20saya%20mau%20pesan%20Bromo%20Sunrise%20Tour." target="_blank" rel="noopener" class="btn btn-magenta">Pesan Sekarang</a>
+        </div>
+      </article>
+      <article class="pkg reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600" alt="Wisata Bali" loading="lazy"></div>
+        <div class="body">
+          <h3>🌴 Wisata Bali</h3>
+          <div class="meta">Durasi: 3 Hari 2 Malam</div>
+          <div class="price">Mulai dari Rp 2.500.000 <span>per perjalanan</span></div>
+          <a href="https://wa.me/6282233454580?text=Halo%20SAB%2C%20saya%20mau%20pesan%20paket%20Wisata%20Bali." target="_blank" rel="noopener" class="btn btn-magenta">Pesan Sekarang</a>
+        </div>
+      </article>
+      <article class="pkg reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600" alt="Kota Batu & Selecta" loading="lazy"></div>
+        <div class="body">
+          <h3>🍎 Kota Batu &amp; Selecta</h3>
+          <div class="meta">Durasi: 1 Hari</div>
+          <div class="price">Mulai dari Rp 650.000 <span>per perjalanan</span></div>
+          <a href="https://wa.me/6282233454580?text=Halo%20SAB%2C%20saya%20mau%20pesan%20paket%20Kota%20Batu%20%26%20Selecta." target="_blank" rel="noopener" class="btn btn-magenta">Pesan Sekarang</a>
+        </div>
+      </article>
+      <article class="pkg reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=600" alt="Surabaya City Tour" loading="lazy"></div>
+        <div class="body">
+          <h3>🏙️ Surabaya City Tour</h3>
+          <div class="meta">Durasi: 1 Hari</div>
+          <div class="price">Mulai dari Rp 750.000 <span>per perjalanan</span></div>
+          <a href="https://wa.me/6282233454580?text=Halo%20SAB%2C%20saya%20mau%20pesan%20paket%20Surabaya%20City%20Tour." target="_blank" rel="noopener" class="btn btn-magenta">Pesan Sekarang</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ARMADA -->
+<section class="armada" id="armada">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Kendaraan Kami</div>
+      <h2>Pilihan Armada Kami</h2>
+      <p>Terawat, bersih, dan siap menemani perjalanan Anda — dari keluarga kecil hingga rombongan besar.</p>
+    </div>
+    <div class="fleet-grid">
+      <article class="fleet reveal">
+        <span class="badge-vip">⭐ Armada VIP</span>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1632245889029-e406faaa34cd?w=600" alt="Toyota Innova Reborn" loading="lazy"></div>
+        <div class="body">
+          <h3>Toyota Innova Reborn</h3>
+          <div class="cap">Kapasitas 7 Kursi</div>
+          <p class="desc">Ideal untuk keluarga dan perjalanan VIP.</p>
+          <a href="https://wa.me/6282233454580?text=Halo%20SAB%2C%20saya%20mau%20pesan%20armada%20Toyota%20Innova%20Reborn." target="_blank" rel="noopener" class="btn btn-magenta">Pesan Armada Ini</a>
+        </div>
+      </article>
+      <article class="fleet reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=600" alt="Toyota Hiace" loading="lazy"></div>
+        <div class="body">
+          <h3>Toyota Hiace</h3>
+          <div class="cap">Kapasitas 14 Kursi</div>
+          <p class="desc">Luas dan nyaman untuk rombongan besar.</p>
+          <a href="https://wa.me/6282233454580?text=Halo%20SAB%2C%20saya%20mau%20pesan%20armada%20Toyota%20Hiace." target="_blank" rel="noopener" class="btn btn-magenta">Pesan Armada Ini</a>
+        </div>
+      </article>
+      <article class="fleet reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=600" alt="Toyota Avanza" loading="lazy"></div>
+        <div class="body">
+          <h3>Toyota Avanza</h3>
+          <div class="cap">Kapasitas 6 Kursi</div>
+          <p class="desc">Hemat dan lincah untuk keluarga kecil.</p>
+          <a href="https://wa.me/6282233454580?text=Halo%20SAB%2C%20saya%20mau%20pesan%20armada%20Toyota%20Avanza." target="_blank" rel="noopener" class="btn btn-magenta">Pesan Armada Ini</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- KLIEN KORPORAT -->
+<section class="clients" id="klien">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Layanan Korporat</div>
+      <h2>Partner Perjalanan untuk Instansi &amp; Perusahaan</h2>
+      <p>Kami melayani company trip, antar-jemput tamu, hingga perjalanan dinas dengan standar profesional dan dokumentasi resmi.</p>
+    </div>
+    <div class="corp-feats reveal">
+      <div class="cfeat"><div class="cic">🧾</div><div><div class="ct">Invoice Resmi</div><div class="cd">Penagihan rapi sesuai kebutuhan administrasi perusahaan.</div></div></div>
+      <div class="cfeat"><div class="cic">📋</div><div><div class="ct">Penawaran Tertulis</div><div class="cd">Estimasi biaya jelas di awal, tanpa biaya tersembunyi.</div></div></div>
+      <div class="cfeat"><div class="cic">🕘</div><div><div class="ct">Tepat Waktu</div><div class="cd">Driver standby sesuai jadwal, cocok untuk agenda padat.</div></div></div>
+    </div>
+    <div class="reveal" style="text-align:center;margin-top:36px">
+      <a href="#korporat" class="btn btn-magenta">Minta Penawaran Korporat</a>
+    </div>
+  </div>
+</section>
+
+<!-- FORM KORPORAT -->
+<section class="corp" id="korporat">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Butuh Armada untuk Perusahaan Anda?</h2>
+      <p>Isi detail kebutuhan Anda, tim kami akan mengirimkan penawaran resmi langsung via WhatsApp.</p>
+    </div>
+    <div class="corp-form reveal">
+      <div class="form-grid">
+        <div class="field"><label for="pic">Nama PIC</label><input id="pic" type="text" placeholder="Nama Anda"></div>
+        <div class="field"><label for="comp">Nama Perusahaan</label><input id="comp" type="text" placeholder="Nama perusahaan"></div>
+        <div class="field"><label for="wa">Nomor WhatsApp</label><input id="wa" type="tel" placeholder="08xxxxxxxxxx"></div>
+        <div class="field"><label for="qty">Jumlah Armada Dibutuhkan</label><input id="qty" type="text" placeholder="contoh: 3 unit Hiace"></div>
+        <div class="field"><label for="date">Tanggal Keberangkatan</label><input id="date" type="date"></div>
+        <div class="field"><label for="dest">Tujuan Wisata</label><input id="dest" type="text" placeholder="contoh: Bromo / Bali"></div>
+        <div class="field full"><label for="notes">Kebutuhan Khusus</label><textarea id="notes" placeholder="Catatan tambahan, fasilitas khusus, dll."></textarea></div>
+      </div>
+      <button class="btn btn-emas" id="corpSubmit">Kirim &amp; Dapatkan Penawaran Resmi</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="testi" id="testi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Testimoni</div>
+      <h2>Kata Mereka tentang SAB</h2>
+    </div>
+    <div class="testi-track" id="testiTrack">
+      <article class="tcard reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Pelayanan luar biasa! Driver ramah dan armada sangat bersih. Keluarga kami sangat puas perjalanan ke Bromo."</p>
+        <div class="who">Budi Santoso</div><div class="where">Surabaya</div>
+      </article>
+      <article class="tcard reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Kami sudah beberapa kali pakai SAB untuk company trip kantor. Sangat profesional, tepat waktu, dan komunikatif sejak awal."</p>
+        <div class="who">Rini Kusuma</div><div class="where">Koordinator Acara Kantor</div>
+      </article>
+      <article class="tcard reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Hiace-nya bersih dan sopir sangat hafal rute Bali. Recommended banget untuk rombongan!"</p>
+        <div class="who">Dewi Anggraini</div><div class="where">Malang</div>
+      </article>
+    </div>
+    <div class="testi-dots" id="testiDots"></div>
+  </div>
+</section>
+
+<!-- CREW -->
+<section class="crew" id="crew">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Tim Kami</div>
+      <h2>Tim Profesional Kami</h2>
+    </div>
+    <div class="crew-grid">
+      <article class="ccard reveal">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300" alt="Aden Nugroho" loading="lazy">
+        <div>
+          <h3>Aden Nugroho</h3>
+          <div class="role">Driver Spesialis Rute</div>
+          <p>Spesialis rute Malang-Bromo-Bali, rekomendasi kuliner terbaik!</p>
+        </div>
+      </article>
+      <article class="ccard reveal">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300" alt="Hendra Prasetya" loading="lazy">
+        <div>
+          <h3>Hendra Prasetya</h3>
+          <div class="role">Founder · 8 Tahun Pengalaman</div>
+          <p>Ramah dan profesional, siap antarkan Anda ke mana saja.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section class="gallery" id="galeri">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Galeri</div>
+      <h2>Momen Perjalanan Bersama SAB</h2>
+    </div>
+    <div class="masonry reveal">
+      <a href="#galeri"><img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?w=600" alt="Bromo" loading="lazy"></a>
+      <a href="#galeri"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600" alt="Bali" loading="lazy"></a>
+      <a href="#galeri"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600" alt="Pegunungan" loading="lazy"></a>
+      <a href="#galeri"><img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=600" alt="Pantai" loading="lazy"></a>
+      <a href="#galeri"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600" alt="Keluarga traveling" loading="lazy"></a>
+      <a href="#galeri"><img src="https://images.unsplash.com/photo-1601892593032-5f2e7a2d8b17?w=600" alt="Gunung berapi" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section class="about" id="tentang">
+  <div class="wrap">
+    <div class="about-grid">
+      <img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?w=800" alt="Tim SAB Tour & Travel" loading="lazy" class="reveal">
+      <div class="reveal">
+        <div class="eyebrow">Tentang Kami</div>
+        <h2>Bisnis Keluarga yang Dibangun di Atas Kepercayaan</h2>
+        <p class="lead">SAB Tour &amp; Travel berawal dari kecintaan keluarga kami pada dunia pariwisata. Selama bertahun-tahun, kami telah melayani ratusan keluarga, perusahaan besar, hingga tamu VIP yang berkunjung ke Malang. Bagi kami, setiap perjalanan adalah amanah yang harus dijaga.</p>
+        <div class="values">
+          <div class="value"><div class="ic">🤝</div> Kepercayaan Keluarga</div>
+          <div class="value"><div class="ic">🚗</div> Armada Terawat</div>
+          <div class="value"><div class="ic">🏆</div> Klien Korporat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section class="contact" id="kontak">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Hubungi Kami</div>
+      <h2>Siap Merencanakan Perjalanan Anda</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="cinfo"><div class="ic">💬</div><div><div class="t">WhatsApp</div><div class="d">082233454580</div></div></div>
+        <div class="cinfo"><div class="ic">✉️</div><div><div class="t">Email</div><div class="d">hendrapras@gmail.com</div></div></div>
+        <div class="cinfo"><div class="ic">📍</div><div><div class="t">Alamat</div><div class="d">Jl. Sigura-gura III No.35, Sumbersari, Malang</div></div></div>
+        <div class="cinfo"><div class="ic">📷</div><div><div class="t">Instagram</div><div class="d">@sabtourandtravel</div></div></div>
+        <a href="https://wa.me/6282233454580?text=Halo%20SAB%20Tour%20%26%20Travel%2C%20saya%20ingin%20merencanakan%20perjalanan." target="_blank" rel="noopener" class="btn btn-magenta">Chat WhatsApp Sekarang</a>
+      </div>
+      <div class="map-box reveal">
+        <iframe src="https://www.google.com/maps?q=Jl.%20Sigura-gura%20III%20No.35%20Malang&output=embed" loading="lazy" title="Lokasi SAB Tour & Travel" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a href="#hero" class="logo"><span class="sab" style="color:#ff3ba5">sab</span><span class="star">★</span></a>
+        <p>Perjalanan Nyaman, Kenangan Tak Terlupakan. Layanan transportasi wisata premium dari Malang ke seluruh Indonesia.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Menu</h4>
+        <a href="#armada">Armada</a>
+        <a href="#paket">Paket Wisata</a>
+        <a href="#klien">Klien Kami</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#kontak">Hubungi Kami</a>
+      </div>
+      <div class="foot-col">
+        <h4>Kontak</h4>
+        <a href="https://wa.me/6282233454580" target="_blank" rel="noopener">WA: 082233454580</a>
+        <a href="mailto:hendrapras@gmail.com">hendrapras@gmail.com</a>
+        <a href="https://instagram.com/sabtourandtravel" target="_blank" rel="noopener">@sabtourandtravel</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2025 SAB Tour &amp; Travel. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<div class="float-wa">
+  <a href="https://wa.me/6282233454580?text=Halo%20SAB%20Tour%20%26%20Travel!" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+    <span class="tip">Chat Sekarang!</span>
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.3.3c-.2.2-.4.4-.2.7.2.4.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4.1.3.1.7-.1 1.2z"/></svg>
+  </a>
+</div>
+
+<script>
+// navbar scroll
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>30));
+
+// burger
+const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>{const o=navLinks.classList.toggle('open');burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+
+// reveal on scroll
+const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// trigger hero immediately
+window.addEventListener('load',()=>document.querySelectorAll('.hero .reveal').forEach(el=>el.classList.add('show')));
+
+// count-up
+const counted=new Set();
+const statIO=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting&&!counted.has(e.target)){counted.add(e.target);const el=e.target,target=+el.dataset.target,suf=el.dataset.suffix||'';let cur=0;const step=target/60;const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t)}el.textContent=Math.floor(cur)+suf},20)}})},{threshold:.5});
+document.querySelectorAll('.num').forEach(n=>statIO.observe(n));
+
+// corporate form -> WA
+document.getElementById('corpSubmit').addEventListener('click',()=>{
+  const g=id=>document.getElementById(id).value.trim();
+  const msg=`*Permintaan Penawaran Korporat - SAB Tour & Travel*%0A%0A`+
+    `Nama PIC: ${g('pic')||'-'}%0A`+
+    `Perusahaan: ${g('comp')||'-'}%0A`+
+    `WhatsApp: ${g('wa')||'-'}%0A`+
+    `Jumlah Armada: ${g('qty')||'-'}%0A`+
+    `Tanggal Keberangkatan: ${g('date')||'-'}%0A`+
+    `Tujuan: ${g('dest')||'-'}%0A`+
+    `Kebutuhan Khusus: ${g('notes')||'-'}`;
+  window.open(`https://wa.me/6282233454580?text=${msg}`,'_blank');
+});
+
+// testimonial dots (mobile slider)
+const track=document.getElementById('testiTrack'),dots=document.getElementById('testiDots');
+function buildDots(){
+  if(window.innerWidth<=720){
+    track.classList.add('slider');
+    if(!dots.children.length){
+      [...track.children].forEach((c,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Testimoni '+(i+1));if(i===0)b.classList.add('active');b.addEventListener('click',()=>track.children[i].scrollIntoView({inline:'center',block:'nearest'}));dots.appendChild(b)});
+    }
+  }else{track.classList.remove('slider')}
+}
+buildDots();window.addEventListener('resize',buildDots);
+track.addEventListener('scroll',()=>{if(!track.classList.contains('slider'))return;const i=Math.round(track.scrollLeft/track.clientWidth);[...dots.children].forEach((d,n)=>d.classList.toggle('active',n===i))});
+</script>
+</body>
+</html>
